@@ -1,0 +1,30 @@
+{
+  "name": "fwlint",
+  "version": "1.0.0",
+  "description": "iptables-save ruleset linter: default policies, blanket accepts, exposed management ports, unreachable rules, undefined jumps and unlabelled LOG rules",
+  "type": "module",
+  "bin": {
+    "fwlint": "./fwlint.js"
+  },
+  "files": [
+    "fwlint.js",
+    "src/",
+    "fixtures/",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "iptables",
+    "firewall",
+    "netfilter",
+    "linter",
+    "security",
+    "cli"
+  ],
+  "license": "MIT"
+}

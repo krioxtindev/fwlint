@@ -1,0 +1,22 @@
+# fwlint demo ruleset — a small edge firewall that has drifted a little
+*filter
+:INPUT DROP [0:0]
+:FORWARD DROP [0:0]
+:OUTPUT ACCEPT [0:0]
+:LOGDROP - [0:0]
+:SCAN - [0:0]
+-A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT
+-A INPUT -i lo -j ACCEPT
+-A INPUT -p icmp -j ACCEPT
+-A INPUT -p tcp -m tcp --dport 22 -j ACCEPT
+-A INPUT -p tcp -m tcp --dport 8080 -s 203.0.113.0/24 -j ACCEPT
+-A INPUT -j LOGDROP
+-A INPUT -j WEBCHAIN
+-A INPUT -p tcp -m tcp --dport 8443 -j LOG
+-A INPUT -j ACCEPT
+-A INPUT -p tcp -m tcp --dport 9090 -j ACCEPT
+-A LOGDROP -j LOG --log-prefix "[fw drop] "
+-A LOGDROP -j DROP
+-A SCAN -p tcp -m tcp --dport 23 -j DROP
+-A OUTPUT -o lo -j ACCEPT
+COMMIT
